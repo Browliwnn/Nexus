@@ -1,0 +1,42 @@
+NEXUS: NÚCLEO — ACTUALIZACIÓN CON TOP GLOBAL Y AJUSTES
+
+IMPORTANTE: esta actualización añade el backend del ranking. Para que el TOP sea realmente mundial hay que conectar una base D1 una sola vez.
+
+1) COPIAR LA ACTUALIZACIÓN
+Descomprime este ZIP directamente en la RAÍZ de tu repositorio de GitHub (la misma carpeta donde ya está wrangler.toml). Acepta reemplazar los archivos. Mantén las carpetas public, functions, migrations, tests y scripts.
+
+2) CREAR LA BASE DE DATOS
+En Cloudflare abre Storage & databases > D1 SQL Database > Create database.
+Pon exactamente este nombre: nexus-leaderboard
+Crea la base y copia su Database ID desde los detalles de la base.
+
+3) PEGAR EL ID EN LA CONFIGURACIÓN
+Abre el archivo wrangler.toml que viene en esta actualización.
+Busca esta línea:
+  database_id = "PEGA_AQUI_EL_ID_DE_TU_D1"
+Sustituye SOLO el texto PEGA_AQUI_EL_ID_DE_TU_D1 por el ID real de tu base D1. Conserva las comillas.
+Guarda wrangler.toml.
+
+4) CREAR LA TABLA DEL RANKING
+En Cloudflare abre la base nexus-leaderboard y entra en Console.
+Abre el archivo migrations/0001_init.sql de este ZIP, copia todo su contenido, pégalo en Console y pulsa Execute.
+Esto crea la tabla donde se guardan los alias y las mejores puntuaciones.
+
+5) DESPLEGAR
+Sube los archivos a GitHub. Cloudflare debe mantener estos comandos:
+  Build command: npm run build
+  Deploy command: npx wrangler deploy
+Cuando termine el despliegue, abre el juego y pulsa ACTUALIZAR en TOP GLOBAL.
+
+QUÉ INCLUYE
+- TOP 10 global, compartido entre todos los jugadores del mismo sitio.
+- Un récord máximo por alias (no llena el top con partidas repetidas del mismo alias).
+- Envío automático de la puntuación al terminar la partida.
+- Validaciones básicas y límite de envíos repetidos por alias.
+- Ajustes: calidad automática/rendimiento/equilibrada/calidad, límite de 30/60/120 FPS o automático, sensibilidad A/D, volumen, sacudida y contador FPS.
+- El perfil AUTO reduce o aumenta los efectos y la resolución de renderizado según el coste de dibujo.
+- Se conservan los récords locales anteriores y el juego sigue funcionando aunque el ranking no esté conectado.
+
+PRIVACIDAD Y LÍMITES
+El ranking publica el alias elegido y las estadísticas de juego. No pide correo, contraseña ni nombre real. Usa un alias, no datos personales.
+La validación de puntuaciones es básica: como el juego se ejecuta en el navegador, no puede garantizarse que todas las marcas estén libres de trampas.

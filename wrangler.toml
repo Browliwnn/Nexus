@@ -1,23 +1,17 @@
-# NEXUS: Núcleo — Cloudflare Workers (solo assets estáticos, sin base de datos).
-#
-# IMPORTANTE: `name` debe coincidir EXACTAMENTE con el nombre del Worker que
-# tienes conectado a GitHub en Cloudflare (Workers & Pages -> tu Worker).
-# Si tu Worker se llama distinto, cambia solo esta línea.
+# NEXUS: Núcleo — Worker con assets estáticos y API para el ranking global.
 name = "nexus"
-
-# Fecha de compatibilidad estable (anterior a hoy, así nunca la rechaza el runtime).
-compatibility_date = "2026-09-10"
+main = "functions/worker.js"
+compatibility_date = "2026-11-28"
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
 not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
 
-# DOMINIO PROPIO: lo más sencillo es añadirlo desde el panel
-# (Worker -> Settings -> Domains & Routes -> Add -> Custom Domain).
-# Si prefieres tenerlo en el repositorio, descomenta y pon tu dominio
-# (debe ser una zona que ya esté en tu cuenta de Cloudflare):
-#
-# routes = [
-#   { pattern = "tudominio.com", custom_domain = true },
-#   { pattern = "www.tudominio.com", custom_domain = true }
-# ]
+# Crea la base D1 "nexus-leaderboard" en Cloudflare y pega aquí su ID.
+[[d1_databases]]
+binding = "DB"
+database_name = "nexus-leaderboard"
+database_id = "PEGA_AQUI_EL_ID_DE_TU_D1"
+migrations_dir = "migrations"
