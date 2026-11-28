@@ -13,5 +13,5 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "nexus-leaderboard"
-database_id = "PEGA_AQUI_EL_ID_DE_TU_D1"
+database_id = "fcae9906-dac7-4258-be5e-3e51a1f66d60"
 migrations_dir = "migrations"
