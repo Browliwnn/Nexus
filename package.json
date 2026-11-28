@@ -1,0 +1,21 @@
+{
+  "name": "nexus-nucleo",
+  "version": "2.0.1",
+  "private": true,
+  "type": "module",
+  "description": "NEXUS: Núcleo — juego web desplegado como Cloudflare Worker con assets estáticos",
+  "scripts": {
+    "build": "node scripts/prepare-deploy.mjs && node scripts/check.mjs",
+    "check": "node scripts/check.mjs && node --test tests/engine.test.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "balance": "node tests/bot.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

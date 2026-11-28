@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070a12" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="NEXUS: Núcleo. Gira el escudo orbital, bloquea las amenazas y devuelve los disparos para proteger el núcleo. Gratis, en tu navegador." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NEXUS: Núcleo — Guardián del Núcleo" />
+  <meta property="og:description" content="Gira el escudo orbital, bloquea las amenazas y protege el núcleo. Gratis, en tu navegador." />
+  <meta property="og:image" content="/og-nexus.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/nexus.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>NEXUS: Núcleo — Guardián del Núcleo</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <canvas id="game" tabindex="-1" aria-label="Zona de juego: gira el escudo alrededor del núcleo"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div id="hud" class="hud" hidden>
+    <div class="hud-top">
+      <div class="stat"><small>PUNTOS</small><strong id="hudScore">0</strong></div>
+      <div class="stat"><small>OLEADA</small><strong id="hudWave">1</strong></div>
+      <div class="stat"><small>RACHA <em id="hudMult">×1</em></small><strong id="hudCombo">0</strong></div>
+      <button id="btnPause" class="icon-btn" type="button" aria-label="Pausa">❚❚</button>
+    </div>
+    <div id="hudHp" class="hp" role="img" aria-label="Integridad"></div>
+    <div id="banner" class="banner" aria-live="polite"></div>
+    <button id="btnPulse" class="pulse" type="button" aria-label="Pulso de vacío (Espacio)"><span>PULSO</span></button>
+  </div>
+
+  <section id="screenTitle" class="screen">
+    <div class="panel">
+      <svg class="logo" viewBox="0 0 42 42" aria-hidden="true"><path d="M21 3 37 12v18L21 39 5 30V12L21 3Z"/><path d="M13 28V14l16 14V14"/></svg>
+      <p class="eyebrow">NEXUS · SECTOR 07</p>
+      <h1>NÚCLEO</h1>
+      <p class="lead">Un escudo orbital. Un núcleo que proteger. Bloquea lo que viene, devuelve los disparos y aguanta una oleada más.</p>
+      <button id="btnStart" class="btn primary" type="button">JUGAR</button>
+      <ul class="howto">
+        <li><kbd>Ratón</kbd> o <b>arrastra el dedo</b> para orientar el escudo</li>
+        <li><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> giran el escudo con teclado</li>
+        <li><kbd>Espacio</kbd> o el botón <b>PULSO</b> cuando esté cargado</li>
+        <li><kbd>P</kbd> pausa · <kbd>M</kbd> sonido</li>
+      </ul>
+      <div class="best-line">RÉCORD <strong id="titleBest">0</strong></div>
+      <ol id="titleRuns" class="runs" aria-label="Mejores partidas"></ol>
+      <div class="row">
+        <button id="btnSound" class="btn ghost" type="button" aria-pressed="true">Sonido: SÍ</button>
+        <button id="btnFx" class="btn ghost" type="button" aria-pressed="true">Efectos: ALTOS</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenPause" class="screen" hidden>
+    <div class="panel small">
+      <h2>PAUSA</h2>
+      <button id="btnResume" class="btn primary" type="button">CONTINUAR</button>
+      <button id="btnRestart" class="btn" type="button">REINICIAR</button>
+      <button id="btnTitle" class="btn" type="button">MENÚ</button>
+      <div class="row">
+        <button id="btnSound2" class="btn ghost" type="button" aria-pressed="true">Sonido: SÍ</button>
+        <button id="btnFx2" class="btn ghost" type="button" aria-pressed="true">Efectos: ALTOS</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenUpgrade" class="screen" hidden>
+    <div class="panel wide">
+      <p class="eyebrow">MEJORA DE SISTEMAS</p>
+      <h2>Elige una mejora</h2>
+      <div id="upgradeCards" class="cards"></div>
+    </div>
+  </section>
+
+  <section id="screenOver" class="screen" hidden>
+    <div class="panel small">
+      <p class="eyebrow">NÚCLEO COMPROMETIDO</p>
+      <h2>FIN DE LA PARTIDA</h2>
+      <p id="overRecord" class="record" hidden>★ NUEVO RÉCORD ★</p>
+      <div class="over-score"><strong id="overScore">0</strong><small>PUNTOS</small></div>
+      <dl class="stats">
+        <div><dt>Oleada</dt><dd id="overWave">1</dd></div>
+        <div><dt>Bajas</dt><dd id="overKills">0</dd></div>
+        <div><dt>Mejor racha</dt><dd id="overCombo">0</dd></div>
+      </dl>
+      <ol id="overRuns" class="runs" aria-label="Mejores partidas"></ol>
+      <button id="btnRetry" class="btn primary" type="button">OTRA VEZ</button>
+      <button id="btnTitle2" class="btn" type="button">MENÚ</button>
+    </div>
+  </section>
+
+  <noscript><div class="noscript">NEXUS: Núcleo necesita JavaScript activado para funcionar.</div></noscript>
+</body>
+</html>

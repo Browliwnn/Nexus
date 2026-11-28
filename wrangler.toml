@@ -1,0 +1,23 @@
+# NEXUS: Núcleo — Cloudflare Workers (solo assets estáticos, sin base de datos).
+#
+# IMPORTANTE: `name` debe coincidir EXACTAMENTE con el nombre del Worker que
+# tienes conectado a GitHub en Cloudflare (Workers & Pages -> tu Worker).
+# Si tu Worker se llama distinto, cambia solo esta línea.
+name = "nexus"
+
+# Fecha de compatibilidad estable (anterior a hoy, así nunca la rechaza el runtime).
+compatibility_date = "2026-09-10"
+
+[assets]
+directory = "./public"
+not_found_handling = "404-page"
+
+# DOMINIO PROPIO: lo más sencillo es añadirlo desde el panel
+# (Worker -> Settings -> Domains & Routes -> Add -> Custom Domain).
+# Si prefieres tenerlo en el repositorio, descomenta y pon tu dominio
+# (debe ser una zona que ya esté en tu cuenta de Cloudflare):
+#
+# routes = [
+#   { pattern = "tudominio.com", custom_domain = true },
+#   { pattern = "www.tudominio.com", custom_domain = true }
+# ]
